@@ -43,8 +43,10 @@ const winner = () => {
             disableBox ();
             return ;
         } 
-    if (!hasWinner){
-        msg.innerText = "Rematch";   
+    let allFilled = Array.from(btn).every(box => box.innerText !== "");
+    if (allFilled && !hasWinner) {
+        msg.innerText = "It's a draw! Rematch?";
+        disableBox();   
     }};
 }};
 
